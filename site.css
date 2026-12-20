@@ -425,6 +425,15 @@ h3.display { font-size: clamp(1.5rem, 3vw, 2rem); }
   isolation: isolate;
   overflow: hidden;
 }
+/* Extend the photo below the phone toolbar without shifting the copy or strip. */
+@media (pointer: coarse) and (max-width: 899px) {
+  .hero {
+    --toolbar-room: max(64px, 100lvh - 100svh);
+    min-height: calc(100lvh + env(safe-area-inset-bottom, 0px) + var(--toolbar-room));
+    padding-bottom: calc(6.5rem + var(--toolbar-room));
+  }
+  .hero .strip { bottom: var(--toolbar-room); }
+}
 .hero::before { /* image layer: the team at reception, softly warmed */
   content: "";
   position: absolute;
